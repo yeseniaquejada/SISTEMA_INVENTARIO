@@ -110,11 +110,13 @@
             </div>
             @* Yesenia Quejada Rojas - Claude — 13/11/2026: pago mixto. Con "Efectivo" se puede escribir la parte que pagó por transferencia; el efectivo
                cubre el resto y el cambio se calcula sobre eso. Más espacio entre los campos (antes quedaba muy junto). *@
+            @* Yesenia Quejada Rojas - Claude — 17/12/2026: el nombre de cada campo va a la izquierda, en la misma línea, para que el pie
+               ocupe menos y la lista de productos del pedido se vea más larga. *@
             <div id="datosEfectivo" class="row g-2 align-items-end mb-2">
-                <div class="col-6"><label class="form-label small text-muted mb-1" for="txtRecibido">Efectivo recibido</label>
-                    <input data-moneda id="txtRecibido" type="number" min="0" step="1000" class="form-control form-control-sm" placeholder="$ 0" /></div>
-                <div class="col-6"><label class="form-label small text-muted mb-1" for="txtTransferencia">Parte en transferencia</label>
-                    <input data-moneda id="txtTransferencia" type="number" min="0" step="1000" class="form-control form-control-sm" placeholder="$ 0 (opcional)" /></div>
+                <div class="col-6"><div class="input-group input-group-sm"><label class="input-group-text" for="txtRecibido" title="Efectivo recibido">Recibido</label>
+                    <input data-moneda id="txtRecibido" type="number" min="0" step="1000" class="form-control form-control-sm" placeholder="$ 0" aria-label="Efectivo recibido" /></div></div>
+                <div class="col-6"><div class="input-group input-group-sm"><label class="input-group-text" for="txtTransferencia" title="Parte en transferencia (opcional)">Transf.</label>
+                    <input data-moneda id="txtTransferencia" type="number" min="0" step="1000" class="form-control form-control-sm" placeholder="$ 0 (opcional)" aria-label="Parte en transferencia (opcional)" /></div></div>
                 <div class="col-12 d-flex justify-content-between small pt-1">
                     <span id="lblPorEfectivo" class="text-muted"></span>
                     <span>Cambio: <strong id="lblCambio" class="text-nowrap">$ 0</strong></span>
@@ -124,10 +126,9 @@
 
             <div class="d-flex gap-2">
                 <button class="btn btn-outline-secondary" id="btnPonerEspera" title="Guardar el pedido para cobrarlo después"><i class="bi bi-pause-circle"></i> Cobrar después</button>
-                <button class="btn btn-marca btn-lg flex-grow-1" id="btnCobrar" disabled><i class="bi bi-check2-circle"></i> <span id="lblCobrar">Cobrar</span></button>
+                <button class="btn btn-marca btn-lg flex-grow-1" id="btnCobrar" title="Atajos: F2 buscar · Enter agregar · F9 cobrar" disabled><i class="bi bi-check2-circle"></i> <span id="lblCobrar">Cobrar</span></button>
             </div>
             <p class="small text-warning mt-1 mb-0" id="ayudaCobro" aria-live="polite"></p>
-            <div class="text-muted text-center small mt-1 d-none d-xxl-block">F2 buscar · Enter agregar · F9 cobrar</div>
         </div>
     </aside>
 </div>

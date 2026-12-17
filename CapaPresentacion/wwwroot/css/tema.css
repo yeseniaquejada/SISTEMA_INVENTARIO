@@ -534,3 +534,23 @@ html[data-tema="claro"] .costo-estimado { color: #b07a00; }
     .pos-categorias .cat-anclada { position: sticky; left: 0; z-index: 2; box-shadow: 6px 0 10px -4px #0008; }
     .pos-categorias .cat-anclada:not(.btn-marca) { background: var(--superficie) !important; border-color: var(--marca); color: var(--texto); }
 }
+
+/* Yesenia Quejada Rojas - Claude — 17/12/2026. Lista de productos del pedido más larga en el computador: con varios productos solo
+   se alcanzaban a ver dos o tres. Se compactan los espacios de arriba y del pie (total, pago y Cobrar), los productos van más
+   juntos y el panel usa todo el alto de la pantalla. Los atajos F2 · Enter · F9 pasan al aviso del botón Cobrar. */
+@media screen and (min-width: 992px) {
+    .pedido { max-height: max(34rem, calc(100vh - 7rem)); }
+    .pedido .card-header { padding-top: .4rem; padding-bottom: .4rem; }
+    .pedido .pedido-cuerpo { padding-top: .6rem; padding-bottom: .4rem; }
+    .pedido #tipoPedido { margin-bottom: .4rem !important; }
+    .pedido #datosNombre, .pedido #datosCliente { margin-bottom: .5rem !important; }
+    .pedido #resumenPedido:empty, .pedido #resumenPedido[hidden] { display: none; }
+    .pedido .linea { padding: .4rem 0; }
+    .pedido .pedido-pie { padding: .5rem 1rem .65rem; }
+    .pedido #filaCajas { margin-block: .15rem !important; }
+    .pedido #metodoPago { margin-block: .35rem !important; }
+    .pedido #datosEfectivo { --bs-gutter-y: .3rem; margin-bottom: .4rem !important; }
+    .pedido #datosEfectivo .input-group-text { font-size: .8rem; color: var(--texto-suave); }
+    .pedido #datosEfectivo .col-12.pt-1 { padding-top: 0 !important; }
+    .pedido #btnCobrar { padding-block: .4rem; }
+}
