@@ -9,6 +9,14 @@
     // Yesenia Quejada Rojas - Claude — 30/10/2026: N° 0 = pedido aún sin cobrar (sale de "Cobrar después").
     var numero = v.IdVenta > 0 ? "N° " + v.IdVenta : "sin cobrar";
     var comanda = ViewData["Comanda"] is true;
+    // Yesenia Quejada Rojas - Claude — 17/12/2026: grupo de cada opción (Salsas, Adiciones...) para agruparlas en la comanda.
+    var grupoMod = ViewData["GrupoModificador"] as Dictionary<int, string> ?? new();
+    string Titulo(string g) => g.Equals("Adiciones", StringComparison.OrdinalIgnoreCase) ? "Adición" : g;
+    List<(string Grupo, List<string> Nombres)> GruposDe(CapaEntidad.TicketLinea l) => l.Adiciones
+        .Select((a, i) => (Nombre: a, Grupo: i < l.Modificadores.Count && grupoMod.TryGetValue(l.Modificadores[i], out var g) ? Titulo(g) : ""))
+        .GroupBy(x => x.Grupo)
+        .OrderBy(x => x.Key.StartsWith("Salsa", StringComparison.OrdinalIgnoreCase) ? 0 : x.Key == "" ? 2 : 1)
+        .Select(x => (x.Key, x.Select(y => y.Nombre).ToList())).ToList();
 }
 <!DOCTYPE html>
 <html lang="es">
@@ -52,7 +60,13 @@
             @foreach (var l in Model.Lineas)
             {
                 <tr><td class="b">@l.Cantidad x @l.Nombre</td></tr>
-                @foreach (var a in l.Adiciones) { <tr><td class="sub">- @a</td></tr> }
+                @* Yesenia Quejada Rojas - Claude — 17/12/2026: las opciones salen por grupo para que cocina las lea de una:
+                   "Salsas: Rosada, Piña" y "Adición: Tocineta, Queso". Si no se conoce el grupo sale como antes ("- Tocineta"). *@
+                @foreach (var g in GruposDe(l))
+                {
+                    if (g.Grupo == "") { foreach (var a in g.Nombres) { <tr><td class="sub">- @a</td></tr> } }
+                    else { <tr><td class="sub"><span class="b">@g.Grupo:</span> @string.Join(", ", g.Nombres)</td></tr> }
+                }
                 @* Yesenia Quejada Rojas - Claude — 19/10/2026: ingredientes que el cliente pidió quitar, resaltados para cocina. *@
                 @if (l.SinIngredientes.Count > 0) { <tr><td class="sub b">SIN: @string.Join(", ", l.SinIngredientes)</td></tr> }
                 @if (!string.IsNullOrEmpty(l.Notas)) { <tr><td class="sub b">* @l.Notas</td></tr> }

@@ -71,6 +71,7 @@ public class VentaController : Controller
     {
         var t = _negocio.Ticket(id, User.IdSede(), User.EsAdmin());
         ViewData["Comanda"] = comanda;
+        if (comanda) ViewData["GrupoModificador"] = GruposModificador();
         return t == null ? NotFound() : View(t);
     }
 
@@ -98,8 +99,13 @@ public class VentaController : Controller
         v.SedeDireccion = "";
         t.Configuracion = new CN_Configuracion().Obtener();
         ViewData["Comanda"] = comanda;
+        if (comanda) ViewData["GrupoModificador"] = GruposModificador();
         return View("Ticket", t);
     }
+
+    // Yesenia Quejada Rojas - Claude — 17/12/2026: grupo de cada opción (Salsas, Adiciones...) para que la comanda las muestre agrupadas.
+    private static Dictionary<int, string> GruposModificador() =>
+        new CN_Modificador().Listar().GroupBy(m => m.IdModificador).ToDictionary(g => g.Key, g => g.First().Grupo ?? "");
 
     [HttpGet]
     public IActionResult Exportar(DateTime inicio, DateTime fin) =>

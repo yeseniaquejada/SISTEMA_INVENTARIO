@@ -555,7 +555,8 @@
             fecha: new Date().toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }),
             cajas: cajasDe(lineas, d.cajas) },   // Yesenia Quejada Rojas - Claude — 31/10/2026: la comanda dice si va con caja.
         lineas: lineas.map(l => ({ nombre: l.nombre, cantidad: l.cantidad, subtotal: precioLinea(l), notas: notasDe(l),
-            adiciones: l.mods.map(m => m.nombre), sinIngredientes: (l.sin || []).map(s => nombreCorto(s.nombre)) }))
+            adiciones: l.mods.map(m => m.nombre), modificadores: l.mods.map(m => m.idModificador),   // Yesenia Quejada Rojas - Claude — 17/12/2026: para agrupar salsas y adiciones en la comanda.
+            sinIngredientes: (l.sin || []).map(s => nombreCorto(s.nombre)) }))
     });
     const datosPantalla = () => ({ tipo, nombre: nombrePedido(), telefono: $('txtTelefono').value.trim(),
         direccion: $('txtDireccion').value.trim(), envio: envio(), cajas: cajasManual });
